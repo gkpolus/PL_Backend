@@ -1,0 +1,74 @@
+asgiref==3.8.1
+boto3==1.42.89
+botocore==1.42.89
+certifi==2025.1.31
+charset-normalizer==3.4.1
+click==8.1.7
+colorama==0.4.6
+DAWG-Python==0.7.2
+DAWG2-Python==0.9.0
+Deprecated==1.3.1
+distro==1.9.0
+Django==5.1.4
+django-ckeditor-5==0.2.17
+django-cors-headers==4.7.0
+django-filter==25.1
+django-js-asset==3.1.2
+django-storages==1.14.6
+django-unfold==0.55.1
+djangorestframework==3.16.0
+djangorestframework_simplejwt==5.5.0
+docopt==0.6.2
+drf-yasg==1.21.10
+gunicorn==23.0.0
+h11==0.14.0
+idna==3.10
+inflection==0.5.1
+jmespath==1.1.0
+Markdown==3.8
+netaddr==1.3.0
+openpyxl==3.1.5
+packaging==24.2
+pillow==11.0.0
+psycopg2-binary==2.9.11
+PyJWT==2.9.0
+pymemcache==4.0.0
+pymorphy2==0.9.1
+pymorphy2-dicts-ru==2.4.417127.4579844
+pymorphy3==2.0.3
+pymorphy3-dicts-ru==2.4.417150.4580142
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.2
+python-memcached==1.62
+pytz==2025.2
+PyYAML==6.0.2
+requests==2.32.3
+s3transfer==0.16.0
+setuptools==79.0.0
+six==1.17.0
+sqlparse==0.5.2
+tzdata==2024.2
+uritemplate==4.1.1
+urllib3==2.4.0
+uvicorn==0.32.1
+wrapt==2.1.2
+yookassa==3.10.0
+
+# MCP SDK ставится вторым шагом в Dockerfile (конфликт пина PyJWT с simplejwt).
+# Локально: pip install "mcp==1.30.0"
+
+# --- SMTP: коды входа по email (Яндекс.Почта) ---
+# Добавить в /opt/django_drf_shop_2024/.env на сервере:
+# EMAIL_HOST=smtp.yandex.ru
+# EMAIL_PORT=587
+# EMAIL_HOST_USER=no-reply@gk-polus.ru
+# EMAIL_HOST_PASSWORD=<пароль приложения из Яндекс>
+# EMAIL_USE_TLS=True
+# EMAIL_USE_SSL=False
+# DEFAULT_FROM_EMAIL=no-reply@gk-polus.ru
+# После изменений: docker compose restart (или systemctl restart gunicorn)
+#
+# Если SMTP: "Please accept EULA first":
+# 1. Войти в https://admin.yandex.ru под админом домена gk-polus.ru
+# 2. Принять условия / активировать почту для no-reply@gk-polus.ru
+# 3. В настройках ящика включить «Почта по IMAP/SMTP» и создать пароль приложения
