@@ -1,0 +1,26 @@
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# local env / secrets
+.env
+*.env
+
+# virtualenvs
+.venv/
+venv/
+env/
+
+# media/static artifacts should not be in build context
+media/
+static/
+db_backups/
+
+# VCS / IDE
+.git/
+.idea/
+.vscode/
+
+# node
+node_modules/

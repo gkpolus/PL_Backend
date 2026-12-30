@@ -1,0 +1,39 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Режим выкладки бэка
+        required: true
+        type: choice
+        default: recreate
+        options:
+          - full
+          - recreate
+          - migrate-recreate
+          - migrate
+          - pull
+
+concurrency:
+  group: deploy-back
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: ${{ github.repository == 'gkpolus/PL_Backend' }}
+    runs-on: self-hosted
+    steps:
+      - name: Забрать код prod
+        run: |
+          set -euo pipefail
+          cd /opt/django_drf_shop_2024
+          git fetch origin
+          git checkout -f -B main origin/main
+      - name: Выложить бэк на сервер
+        env:
+          MODE: ${{ inputs.mode }}
+        run: bash /opt/django_drf_shop_2024/.github/scripts/deploy-server.sh

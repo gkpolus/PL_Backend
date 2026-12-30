@@ -1,0 +1,110 @@
+{% load i18n %}
+
+<div class="relative min-w-sidebar transition-width w-sidebar z-30">
+    <nav id="nav-sidebar" class="bg-base-50 border-r border-base-200 bottom-0 fixed max-h-screen top-0 transition-width w-sidebar dark:bg-base-900 dark:border-base-800">
+        <div class="flex flex-col min-h-screen min-w-sidebar dark:bg-base-950/20">
+            {% include "unfold/helpers/navigation_header.html" %}
+<ol class="flex flex-col gap-1 px-6" style="margin: 0px 0px 20px 0px;">
+                                <li>
+                                    <a href="/admin" class="flex h-9.5 items-center -mx-3 px-3 rounded hover:text-primary-600 dark:hover:text-primary-500 bg-base-100 font-semibold text-primary-600 dark:bg-white/[.06] dark:text-primary-500">
+                                        <span class="material-symbols-outlined md-18 mr-3 w-4.5">
+                                            dashboard
+                                        </span>
+                                        <span class="text-sm">
+                                            Статистика
+                                        </span>
+                                    </a>
+                                </li>
+<!--                                <li>-->
+<!--                                    <a href="/en/admin/formula/driver/" class="flex h-9.5 items-center -mx-3 px-3 rounded hover:text-primary-600 dark:hover:text-primary-500 ">-->
+
+<!--                                            <span class="material-symbols-outlined md-18 mr-3 w-4.5">-->
+<!--                                                sports_motorsports-->
+<!--                                            </span>-->
+
+
+<!--                                        <span class="text-sm">-->
+<!--                                            Drivers-->
+<!--                                        </span>-->
+
+
+<!--                                    </a>-->
+<!--                                </li>-->
+<!--                                <li>-->
+<!--                                    <a href="/en/admin/formula/driverwithfilters/" class="flex h-9.5 items-center -mx-3 px-3 rounded hover:text-primary-600 dark:hover:text-primary-500 ">-->
+
+<!--                                            <span class="material-symbols-outlined md-18 mr-3 w-4.5">-->
+<!--                                                filter_list-->
+<!--                                            </span>-->
+
+
+<!--                                        <span class="text-sm">-->
+<!--                                            Drivers with filters-->
+<!--                                        </span>-->
+
+
+<!--                                    </a>-->
+<!--                                </li>-->
+<!--                                <li>-->
+<!--                                    <a href="/en/admin/formula/circuit/" class="flex h-9.5 items-center -mx-3 px-3 rounded hover:text-primary-600 dark:hover:text-primary-500 ">-->
+
+<!--                                            <span class="material-symbols-outlined md-18 mr-3 w-4.5">-->
+<!--                                                circle-->
+<!--                                            </span>-->
+
+
+<!--                                        <span class="text-sm">-->
+<!--                                            Circuits-->
+<!--                                        </span>-->
+
+
+<!--                                    </a>-->
+<!--                                </li>-->
+<!--                                <li>-->
+<!--                                    <a href="/en/admin/formula/race/" class="flex h-9.5 items-center -mx-3 px-3 rounded hover:text-primary-600 dark:hover:text-primary-500 ">-->
+
+<!--                                            <span class="material-symbols-outlined md-18 mr-3 w-4.5">-->
+<!--                                                stadium-->
+<!--                                            </span>-->
+
+
+<!--                                        <span class="text-sm">-->
+<!--                                            Races-->
+<!--                                        </span>-->
+
+
+<!--                                            <span class="bg-red-600 font-semibold ml-2 px-1 relative rounded-sm text-xs text-white">-->
+
+<!--                                                    +11-->
+
+<!--                                            </span>-->
+
+<!--                                    </a>-->
+<!--                                </li>-->
+<!--                                <li>-->
+<!--                                    <a href="/en/admin/formula/standing/" class="flex h-9.5 items-center -mx-3 px-3 rounded hover:text-primary-600 dark:hover:text-primary-500 ">-->
+
+<!--                                            <span class="material-symbols-outlined md-18 mr-3 w-4.5">-->
+<!--                                                grade-->
+<!--                                            </span>-->
+
+
+<!--                                        <span class="text-sm">-->
+<!--                                            Standings-->
+<!--                                        </span>-->
+
+
+<!--                                    </a>-->
+<!--                                </li>-->
+                    </ol>
+            {% include "unfold/helpers/search.html" %}
+
+            {% if sidebar_navigation|length > 0 %}
+
+                {% include "unfold/helpers/app_list.html" with app_list=available_apps %}
+            {% else %}
+                {% include "admin/app_list.html" with app_list=available_apps show_changelinks=False %}
+            {% endif %}
+        </div>
+    </nav>
+</div>

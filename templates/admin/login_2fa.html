@@ -1,0 +1,68 @@
+{% extends 'unfold/layouts/skeleton.html' %}
+
+{% load i18n static %}
+
+{% block bodyclass %}{{ block.super }}bg-base-50 login dark:bg-base-900{% endblock %}
+
+{% block usertools %}{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+
+{% block title %}
+    {{ title }} | {{ site_title }}
+{% endblock %}
+
+{% block base %}
+    <div id="page" class="flex min-h-screen">
+        <div class="flex flex-grow items-center justify-center mx-auto px-4 relative">
+            <div class="w-full sm:w-96">
+                <h1 class="font-semibold mb-6">
+                    <span class="block text-font-important-light dark:text-font-important-dark">Подтверждение входа</span>
+                    <span class="block text-primary-600 text-xl dark:text-primary-500">{{ site_title|default:'Админка' }}</span>
+                </h1>
+
+                {% include "unfold/helpers/messages.html" %}
+
+                {% if error %}
+                    <div class="flex flex-col gap-4 mb-6">
+                        {% include "unfold/helpers/messages/error.html" with error=error %}
+                    </div>
+                {% endif %}
+
+                {% if setup_required %}
+                    <p class="mb-4 text-sm text-base-600">Откройте приложение-аутентификатор, отсканируйте QR-код или введите ключ вручную. Затем укажите 6-значный код.</p>
+                    {% if qr_code %}
+                        <div class="mb-4 flex justify-center">
+                            <img src="{{ qr_code }}" alt="QR-код для настройки 2FA" width="180" height="180">
+                        </div>
+                    {% endif %}
+                    {% if secret %}
+                        <p class="mb-4 text-sm break-all">Ключ: <strong>{{ secret }}</strong></p>
+                    {% endif %}
+                {% else %}
+                    <p class="mb-4 text-sm text-base-600">Введите 6-значный код из приложения-аутентификатора или резервный код.</p>
+                {% endif %}
+
+                <form method="post" id="login-2fa-form">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label class="block font-semibold mb-2 text-sm" for="id_code">Код подтверждения</label>
+                        <input id="id_code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" required
+                               class="border border-base-200 px-3 py-2 rounded text-sm w-full dark:bg-base-900 dark:border-base-700">
+                    </div>
+                    <div class="submit-row">
+                        <button type="submit" class="bg-primary-600 border border-transparent flex flex-row font-semibold group items-center justify-center py-2 rounded text-sm text-white w-full">
+                            Подтвердить
+                        </button>
+                    </div>
+                </form>
+
+                <p class="mt-4 text-sm">
+                    <a href="{% url 'admin:login' %}" class="text-primary-600">Вернуться к вводу пароля</a>
+                </p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

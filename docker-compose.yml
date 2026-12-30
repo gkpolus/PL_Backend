@@ -1,0 +1,20 @@
+services:
+  django:
+    container_name: gk_polus_django
+    build: .
+    volumes:
+      - .:/app
+    ports:
+      - "5049:8000"
+    restart: unless-stopped
+    environment:
+      - CACHE_URL=memcached:11211
+    depends_on:
+      - memcached
+  memcached:
+    image: memcached:latest
+    container_name: gk_polus_memcached
+    ports:
+      - "11211:11211"
+    restart: unless-stopped
+    command: memcached -m 64 -u nobody

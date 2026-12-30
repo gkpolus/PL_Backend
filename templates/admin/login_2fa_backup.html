@@ -1,0 +1,43 @@
+{% extends 'unfold/layouts/skeleton.html' %}
+
+{% load i18n static %}
+
+{% block bodyclass %}{{ block.super }}bg-base-50 login dark:bg-base-900{% endblock %}
+
+{% block usertools %}{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+
+{% block title %}
+    {{ title }} | {{ site_title }}
+{% endblock %}
+
+{% block base %}
+    <div id="page" class="flex min-h-screen">
+        <div class="flex flex-grow items-center justify-center mx-auto px-4 relative">
+            <div class="w-full sm:w-96">
+                <h1 class="font-semibold mb-6">
+                    <span class="block text-font-important-light dark:text-font-important-dark">Сохраните резервные коды</span>
+                    <span class="block text-primary-600 text-xl dark:text-primary-500">{{ site_title|default:'Админка' }}</span>
+                </h1>
+
+                <p class="mb-4 text-sm text-base-600">Эти коды понадобятся, если не будет доступа к приложению-аутентификатору. Каждый код можно использовать один раз.</p>
+
+                <ul class="mb-6 grid grid-cols-2 gap-2 text-sm font-semibold">
+                    {% for code in backup_codes %}
+                        <li class="border border-base-200 rounded px-3 py-2 text-center">{{ code }}</li>
+                    {% endfor %}
+                </ul>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="bg-primary-600 border border-transparent flex flex-row font-semibold group items-center justify-center py-2 rounded text-sm text-white w-full">
+                        Я сохранил коды
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
